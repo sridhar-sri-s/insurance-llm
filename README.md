@@ -1,5 +1,5 @@
 ---
-title: Insurellm Expert Assistant
+title: insurance-llm
 emoji: 🏢
 colorFrom: blue
 colorTo: purple
@@ -10,8 +10,7 @@ pinned: false
 short_description: AI-powered Q&A chatbot for Insurellm using RAG
 ---
 
-# 🏢 Insurellm Expert Assistant
-
+# 🏢 insurance-llm
 An AI-powered **Retrieval-Augmented Generation (RAG)** chatbot that answers questions about the fictional insurance tech company **Insurellm**.
 
 ## Features
