@@ -11,7 +11,7 @@ from tenacity import retry, wait_exponential
 
 load_dotenv(override=True)
 
-MODEL = "openai/gpt-4.1-nano"
+MODEL = "openai/gpt-4o-mini"
 
 DB_NAME = str(Path(__file__).parent.parent / "preprocessed_db")
 collection_name = "docs"
@@ -23,7 +23,15 @@ wait = wait_exponential(multiplier=1, min=10, max=240)
 
 WORKERS = 3
 
-openai = OpenAI()
+import os
+api_key = os.environ.get("OPENROUTER_API_KEY")
+if api_key:
+    api_key = api_key.strip().replace("\n", "").replace("\r", "").strip("'\"")
+
+openai = OpenAI(
+    api_key=api_key,
+    base_url="https://openrouter.ai/api/v1",
+)
 
 
 class Result(BaseModel):
@@ -103,7 +111,7 @@ def make_messages(document):
 @retry(wait=wait)
 def process_document(document):
     messages = make_messages(document)
-    response = completion(model=MODEL, messages=messages, response_format=Chunks)
+    response = completion(model=MODEL, messages=messages, response_format=Chunks, api_key=api_key, api_base="https://openrouter.ai/api/v1")
     reply = response.choices[0].message.content
     doc_as_chunks = Chunks.model_validate_json(reply).chunks
     return [chunk.as_result(document) for chunk in doc_as_chunks]
